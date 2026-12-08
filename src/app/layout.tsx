@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     follow: true
   },
   verification: {
-    google: "" // paste Google Search Console code here
+    google: "uo35QxX8RcN1n-vtHXMivU9TSf2DGL4Esh-eak8oEPM" // paste Google Search Console code here
   }
 };
 
