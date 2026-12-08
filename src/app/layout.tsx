@@ -3,6 +3,13 @@ import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import "./swiss.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import { profile } from "@/data/profile";
+
+const SITE_URL = "https://venkatapathy.vercel.app";
+const SITE_NAME = "Venkatapathy S";
+const SITE_TITLE = "Venkatapathy S | Software Engineer & AI/ML Developer";
+const SITE_DESCRIPTION =
+  "B.Tech Computer Science (AI/ML) student in Chennai building full-stack web and mobile apps with React, Node.js, MongoDB, REST APIs and AI-integrated features.";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,12 +20,33 @@ const inter = Inter({
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "VENKATAPATHY S. — Software Engineer",
-  description: "Portfolio of VENKATAPATHY S.: Computer Science (AI/ML) undergraduate and software engineer building full-stack web and mobile applications.",
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Venkatapathy S"
+  },
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/"
+  },
   openGraph: {
-    title: "VENKATAPATHY S. — Software Engineer",
-    description: "Experience, selected projects, skills and contact."
+    type: "website",
+    url: "/",
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION
+  },
+  robots: {
+    index: true,
+    follow: true
+  },
+  verification: {
+    google: "" // paste Google Search Console code here
   }
 };
 
@@ -28,11 +56,29 @@ export const viewport: Viewport = {
   initialScale: 1
 };
 
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE_NAME,
+  url: SITE_URL,
+  jobTitle: "Software Engineer",
+  address: {
+    "@type": "PostalAddress",
+    locality: "Chennai",
+    addressCountry: "IN"
+  },
+  sameAs: [profile.github, profile.linkedin]
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" data-theme="swiss">
       <body className={`${inter.variable} ${archivo.variable}`}>
         <SmoothScroll />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+        />
         {children}
       </body>
     </html>

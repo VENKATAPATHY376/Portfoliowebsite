@@ -30,8 +30,8 @@ export default function HomePage() {
 
         <section className="hero section-shell" id="top">
           <div className="hero-copy">
-            <p className="eyebrow">PORTFOLIO / 2026 — SOFTWARE ENGINEER</p>
             <h1>
+              <span className="eyebrow hero-kicker">VENKATAPATHY S. — SOFTWARE ENGINEER</span>
               Building
               <br />
               <span>with intent.</span>
