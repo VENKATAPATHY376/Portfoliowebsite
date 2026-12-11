@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import "./swiss.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { profile } from "@/data/profile";
 
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const SITE_URL = "https://venkatapathy.vercel.app";
 const SITE_NAME = "Venkatapathy S";
 const SITE_TITLE = "Venkatapathy S | Software Engineer & AI/ML Developer";
@@ -80,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
         {children}
+        {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
       </body>
     </html>
   );
