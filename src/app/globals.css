@@ -110,7 +110,7 @@ h1 span, h2 span { color: var(--mute); }
   .hero-meta { margin-top: 52px; font-size: 7px; }
   .intro-band, .focus-section { padding: 78px 0; }
   .work-section, .contact-section { padding-top: 82px; padding-bottom: 82px; }
-  .intro-grid h2, .section-heading h2 { font-size: 46px; }
+  .intro-grid h2, .section-heading h2 { font-size: clamp(32px, 11.2vw, 46px); overflow-wrap: break-word; }
   .body-large { font-size: 15px; }
   .project-row { grid-template-columns: 28px 1fr; gap: 12px; }
   .project-state { grid-column: 2; }
@@ -160,7 +160,6 @@ main { position: relative; z-index: 1; }
   .project-detail { padding-left: 0; padding-right: 0; }
   .timeline-item { grid-template-columns: 1fr; gap: 8px; }
   .facts-strip dl { grid-template-columns: repeat(2, 1fr); }
-  .skills-row { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (max-width: 560px) {
   .project-row button { grid-template-columns: 28px 1fr 20px; gap: 12px; }
@@ -194,3 +193,12 @@ main { position: relative; z-index: 1; }
 .skills-row .tag-list { margin: 0; }
 .skills-row .tag-list li, .timeline-item .tag-list li { font-size: 11px; }
 .contact-section .social-links { margin-top: 80px; }
+
+/* Mobile: stack the skills rows. This must come after the base rules above,
+   otherwise the desktop 240px + 1fr layout wins the cascade and squeezes the
+   tags into a sliver on phones. */
+@media (max-width: 850px) {
+  .skills-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .skills-row > * { min-width: 0; }
+  .intro-grid > * { min-width: 0; }
+}
